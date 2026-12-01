@@ -239,6 +239,7 @@ impl SyncPluginHandler<Configuration> for FatouHandler {
             ),
             update_url: Some("https://plugins.dprint.dev/jolars/fatou/latest.json".to_string()),
             supports_range_formatting: true,
+            skip_stable_format: false,
         }
     }
 
