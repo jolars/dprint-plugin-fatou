@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.10.1](https://github.com/jolars/dprint-plugin-fatou/compare/v0.10.0...v0.10.1) (2026-12-01)
+
+### Bug Fixes
+
+- **deps:** upgrade `dprint-core` to 0.78.0 ([`b3d0ed8`](https://github.com/jolars/dprint-plugin-fatou/commit/b3d0ed857c1c6ba57df002ff9ef5511bfd3af52d))
+
 ## [0.10.0](https://github.com/jolars/dprint-plugin-fatou/compare/v0.9.0...v0.10.0) (2026-12-01)
 
 ### Features
