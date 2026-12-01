@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.10.0](https://github.com/jolars/dprint-plugin-fatou/compare/v0.9.0...v0.10.0) (2026-12-01)
+
+### Features
+
+- bump `fatou-formatter` to 0.10.0 (#32) ([`c3d629e`](https://github.com/jolars/dprint-plugin-fatou/commit/c3d629eb0f56beb0147e69ce75e31c3bee971574))
+
 ## [0.9.0](https://github.com/jolars/dprint-plugin-fatou/compare/v0.8.2...v0.9.0) (2026-11-19)
 
 ### Features
