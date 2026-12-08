@@ -122,6 +122,6 @@ reports, its `update_url`, and its `config_schema_url` all come from
 `CARGO_PKG_VERSION`, so the crate version must match the release tag.
 
 `bump-fatou-formatter.yml` watches crates.io daily and opens a releasable
-`feat:`/`fix:` PR when a new `fatou-formatter` lands (Renovate leaves that crate to the bump workflow). When bumping, expect `build_style` and the `parse_*`
-helpers to need updates if the upstream config API changed; the CI build and
-parity steps exist specifically to catch that drift.
+`feat:`/`fix:` PR when a new `fatou-formatter` lands. Renovate excludes that
+crate from its updates. When the upstream config API changes, the CI build and
+parity checks catch updates needed in `build_style` and the `parse_*` helpers.
