@@ -20,17 +20,35 @@
         "patch"
       ],
       "matchIsBreaking": false,
-      "groupName": "Cargo dependencies"
+      "groupName": "Cargo dependencies",
+      "matchPackageNames": [
+        "!fatou-formatter"
+      ]
     },
     {
-      "description": "The dedicated formatter bump workflow handles updates that require a plugin release.",
+      "description": "Formatter updates trigger plugin releases through Versionary.",
       "matchManagers": [
         "cargo"
       ],
       "matchPackageNames": [
         "fatou-formatter"
       ],
-      "enabled": false
+      "rangeStrategy": "bump",
+      "automerge": false,
+      "semanticCommitScope": "",
+      "semanticCommitType": "feat"
+    },
+    {
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchPackageNames": [
+        "fatou-formatter"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "semanticCommitType": "fix"
     }
   ]
 }

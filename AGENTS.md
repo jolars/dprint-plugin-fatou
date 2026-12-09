@@ -121,7 +121,7 @@ all three to the matching GitHub release. The asset **must** be named
 reports, its `update_url`, and its `config_schema_url` all come from
 `CARGO_PKG_VERSION`, so the crate version must match the release tag.
 
-`bump-fatou-formatter.yml` watches crates.io daily and opens a releasable
-`feat:`/`fix:` PR when a new `fatou-formatter` lands. Renovate excludes that
-crate from its updates. When the upstream config API changes, the CI build and
+Renovate opens standalone PRs for `fatou-formatter` updates. Patches use
+`fix:` and minor or major updates use `feat:` so Versionary releases the plugin.
+When the upstream config API changes, the CI build and
 parity checks catch updates needed in `build_style` and the `parse_*` helpers.
