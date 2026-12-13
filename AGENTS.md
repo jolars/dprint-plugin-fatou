@@ -11,10 +11,8 @@ fatou Julia formatter can run inside dprint. The plugin holds no formatting
 logic of its own; it maps dprint configuration onto a
 `fatou_formatter::FormatStyle` and forwards the file text.
 
-`fatou-formatter` is the only fatou dependency: it re-exports `fatou_parser`'s
-`parser` and `syntax` modules plus the `rowan` it is built against, so
-everything the plugin needs is reachable through it without a second
-version-locked dependency.
+`fatou-formatter` is the only fatou dependency. Its whole-file and range
+formatting APIs both take source text and handle parsing internally.
 
 This crate is released independently of the main fatou CLI (which lives in the
 `jolars/fatou` repo). The separate repo exists so the `plugin.wasm` release

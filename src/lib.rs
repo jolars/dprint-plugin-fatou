@@ -16,7 +16,6 @@ use dprint_core::plugins::{
     PluginInfo, PluginResolveConfigurationResult, SyncFormatRequest, SyncHostFormatRequest,
     SyncPluginHandler,
 };
-use fatou_formatter::rowan::{TextRange, TextSize};
 use fatou_formatter::{FormatStyle, LineEnding};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -116,11 +115,10 @@ fn default_line_ending(global_config: &GlobalConfiguration) -> String {
 fn build_style(cfg: &Configuration) -> FormatStyle {
     // Diagnostics were already reported at resolve time; discard them here.
     let mut throwaway = Vec::new();
-    FormatStyle {
-        line_width: cfg.line_width,
-        indent_width: cfg.indent_width,
-        line_ending: parse_line_ending(&cfg.line_ending, &mut throwaway),
-    }
+    FormatStyle::default()
+        .with_line_width(cfg.line_width)
+        .with_indent_width(cfg.indent_width)
+        .with_line_ending(parse_line_ending(&cfg.line_ending, &mut throwaway))
 }
 
 /// Renders a fatou format error as a dprint-facing message.
@@ -145,34 +143,16 @@ fn format_text_range(
     range: std::ops::Range<usize>,
     style: FormatStyle,
 ) -> Result<Option<String>, FormatError> {
-    let start = TextSize::try_from(range.start)
-        .map_err(|_| FormatError::new("format range start does not fit in the file"))?;
-    let end = TextSize::try_from(range.end)
-        .map_err(|_| FormatError::new("format range end does not fit in the file"))?;
-    if start > end {
-        return Err(FormatError::new("format range start is after its end"));
-    }
-    if usize::from(end) > text.len() {
-        return Err(FormatError::new(
-            "format range extends past the end of file",
-        ));
-    }
-
-    let root = fatou_formatter::parser::parse(text).cst;
-
-    let Some(formatted) = fatou_formatter::format_range(&root, TextRange::new(start, end), style)
-        .map_err(|e| format_error(&e))?
+    let Some(formatted) =
+        fatou_formatter::format_range(text, range, style).map_err(|e| format_error(&e))?
     else {
         return Ok(None);
     };
 
-    let replaced_start = usize::from(formatted.range.start());
-    let replaced_end = usize::from(formatted.range.end());
-
     let mut out = String::with_capacity(text.len());
-    out.push_str(&text[..replaced_start]);
+    out.push_str(&text[..formatted.range.start]);
     out.push_str(&formatted.text);
-    out.push_str(&text[replaced_end..]);
+    out.push_str(&text[formatted.range.end..]);
     Ok(Some(out))
 }
 
