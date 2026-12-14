@@ -42,12 +42,10 @@ is in sync (regenerate with `UPDATE_SCHEMA=1 cargo test`) and that the
 
 Beyond the unit tests, correctness is enforced in CI
 (`.github/workflows/ci.yml`) by a **parity + idempotence smoke test**: it
-builds the wasm plugin, downloads the latest fatou CLI release, formats the
-same sample through both, and `diff`s the outputs (they must be
-byte-identical), then re-runs `dprint fmt` to confirm stability. When changing
-config mapping, mirror this locally. **The plugin must stay byte-for-byte
-identical to the CLI for equivalent settings** — that is the only invariant
-that matters here.
+builds the Wasm plugin and downloads the Fatou CLI release pinned in CI, which
+uses the same formatter version. It compares both outputs byte-for-byte and runs
+`dprint check` to verify idempotence. When changing config mapping, mirror this
+locally.
 
 ## Architecture
 

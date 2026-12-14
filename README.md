@@ -16,13 +16,13 @@ Add the plugin with the dprint CLI:
 dprint config add jolars/fatou
 ```
 
-This adds a versioned, checksummed entry under `plugins` in your `dprint.json`:
+This adds a versioned URL under `plugins` in your `dprint.json`:
 
 ```jsonc
 {
   "fatou": {},
   "plugins": [
-    "https://plugins.dprint.dev/jolars/fatou-x.x.x.wasm@<checksum>"
+    "https://plugins.dprint.dev/jolars/fatou-v0.11.0.wasm"
   ]
 }
 ```
@@ -32,6 +32,9 @@ Then format:
 ```bash
 dprint fmt
 ```
+
+Plugin 0.11.0 embeds `fatou-formatter` 1.0.0, the version used by the
+Fatou 1.0.0 CLI.
 
 ## Configuration
 

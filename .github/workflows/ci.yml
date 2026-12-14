@@ -12,6 +12,8 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  # Update alongside the plugin's fatou-formatter dependency.
+  FATOU_CLI_TAG: v1.0.0
 
 jobs:
   build-and-smoke:
@@ -67,10 +69,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          TAG=$(gh release list --repo jolars/fatou --limit 50 \
-            --json tagName --jq '[.[].tagName | select(test("^v[0-9]"))][0]')
-          echo "Using fatou $TAG"
-          gh release download "$TAG" --repo jolars/fatou \
+          gh release download "$FATOU_CLI_TAG" --repo jolars/fatou \
             --pattern 'fatou-x86_64-unknown-linux-gnu.tar.gz'
           mkdir -p cli && tar -xzf fatou-x86_64-unknown-linux-gnu.tar.gz -C cli
           find cli -type f -name fatou -exec install -m755 {} "$RUNNER_TEMP/fatou" \;
@@ -103,16 +102,14 @@ jobs:
 
           cp sample.jl via_cli.jl
           "$RUNNER_TEMP/fatou" format via_cli.jl
-          dprint fmt
+          dprint fmt sample.jl
 
           echo "::group::plugin vs CLI"
           diff sample.jl via_cli.jl
           echo "::endgroup::"
 
-          cp sample.jl first_pass.jl
-          dprint fmt
           echo "::group::idempotence"
-          diff first_pass.jl sample.jl
+          dprint check sample.jl
           echo "::endgroup::"
 
   versionary:

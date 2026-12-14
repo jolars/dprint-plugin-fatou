@@ -12,9 +12,7 @@
     pkgs.dprint
     pkgs.dprint-plugins.dprint-plugin-toml
     # The `fatou` CLI is deliberately not declared here: it is not in devenv's
-    # pinned nixpkgs. Run the parity check against whatever `fatou` is on PATH,
-    # or against a local `cargo build --release` of the CLI. CI downloads the
-    # binary from the latest jolars/fatou release instead.
+    # pinned nixpkgs. Use the CLI release pinned in CI for parity checks.
   ];
 
   languages = {
