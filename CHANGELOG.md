@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.11.1](https://github.com/jolars/dprint-plugin-fatou/compare/v0.11.0...v0.11.1) (2026-12-19)
+
+### Bug Fixes
+
+- update rust crate fatou-formatter to 1.0.1 (#37) ([`150ecd6`](https://github.com/jolars/dprint-plugin-fatou/commit/150ecd65282c5e91f621875c09ab6e4048aea6bd))
+
 ## [0.11.0](https://github.com/jolars/dprint-plugin-fatou/compare/v0.10.1...v0.11.0) (2026-12-13)
 
 ### Features
