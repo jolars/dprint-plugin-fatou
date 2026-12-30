@@ -70,9 +70,9 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
 name = "fatou-formatter"
-version = "1.0.1"
+version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9b7838db5f2038ab4680aa7aa6502a62217d60eca0f782534c931071e84127ec"
+checksum = "de64cd973b106011df574a6a463914c5dd8e0d17ae764563d270d37246350e4a"
 dependencies = [
  "fatou-parser",
  "rowan",
@@ -82,9 +82,9 @@ dependencies = [
 
 [[package]]
 name = "fatou-parser"
-version = "1.0.1"
+version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9801347e7214539ede2fb3c7e77da5ee17bc4b0e9c391b22e47700c76c9c77bb"
+checksum = "67f88a5ad303d542063d9bb7f29691fa4c90a73b4cc3170b8049549516e3ff02"
 dependencies = [
  "rowan",
  "serde",
